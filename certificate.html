@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDGs性別平權 - 學習證書</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(180deg, #f0f8ff, #b2ebf2);
+    text-align: center;
+  }
+
+  header {
+    font-size: 28px;
+    font-weight: bold;
+    color: #004d40;
+    margin: 20px;
+  }
+
+  #certificate {
+    position: relative;
+    background: white;
+    border: 8px solid #009688;
+    border-radius: 20px;
+    padding: 40px;
+    width: 80%;
+    max-width: 700px;
+    margin: 40px auto;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+  }
+
+  #certificate h2 {
+    font-size: 32px;
+    color: #00796b;
+    margin-bottom: 15px;
+  }
+
+  #certificate h3 {
+    font-size: 26px;
+    margin-top: 15px;
+    color: #333;
+  }
+
+  #certificate p {
+    font-size: 18px;
+    color: #444;
+    margin: 10px 0;
+  }
+
+  #name-input {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 2px solid #009688;
+    font-size: 16px;
+    width: 200px;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    margin: 15px 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    background: #009688;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    background: #00796b;
+  }
+
+  .signature {
+    margin-top: 40px;
+    font-style: italic;
+    color: #555;
+  }
+
+  #logo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    opacity: 0.2;
+  }
+</style>
+</head>
+<body>
+<header>SDGs性別平權 - 學習證書</header>
+
+<div id="certificate">
+  <img id="logo" src="https://upload.wikimedia.org/wikipedia/commons/3/3e/UN_SDG_5.png" alt="SDG 5 Logo">
+  <h2>學習證書</h2>
+  <p>茲證明</p>
+  <input id="name-input" type="text" placeholder="請輸入您的姓名">
+  <h3 id="user-name"></h3>
+  <p>在「<strong>SDGs性別平權 - 情境題</strong>」活動中，</p>
+  <p>展現出對性別平等議題的深刻理解與卓越表現，</p>
+  <p>特頒此證，以茲鼓勵！</p>
+  <div class="signature">
+    <p>國際永續教育推廣協會 敬頒</p>
+    <p id="date"></p>
+  </div>
+</div>
+
+<button class="btn" id="download-btn">📜 下載學習證書</button>
+<button class="btn" id="home-btn">🏠 返回首頁</button>
+
+<!-- 匯出成圖片用 -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const nameInput = document.getElementById("name-input");
+const userName = document.getElementById("user-name");
+const dateElement = document.getElementById("date");
+
+nameInput.addEventListener("input", () => {
+  userName.textContent = nameInput.value ? nameInput.value : "";
+});
+
+// 顯示今日日期
+const today = new Date();
+dateElement.textContent = `日期：${today.getFullYear()} 年 ${today.getMonth()+1} 月 ${today.getDate()} 日`;
+
+// 下載證書為圖片
+document.getElementById("download-btn").addEventListener("click", () => {
+  if (!nameInput.value.trim()) {
+    alert("請先輸入您的姓名再下載喔！");
+    return;
+  }
+  html2canvas(document.querySelector("#certificate")).then(canvas => {
+    const link = document.createElement("a");
+    link.download = `SDGs性別平權_學習證書_${nameInput.value}.png`;
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+});
+
+// 返回首頁
+document.getElementById("home-btn").addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+</script>
+</body>
+</html>
